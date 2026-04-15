@@ -1,0 +1,27 @@
+<svg width="720" height="720" viewBox="0 0 720 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="720" rx="40" fill="url(#bg)"/>
+  <circle cx="360" cy="224" r="120" fill="#6B4D3E"/>
+  <path d="M222 238C222 160.128 285.128 97 363 97C440.872 97 504 160.128 504 238V248H222V238Z" fill="#654636"/>
+  <rect x="246" y="154" width="236" height="260" rx="112" fill="#F7D35E"/>
+  <circle cx="312" cy="263" r="17" fill="#2D2D2D"/>
+  <circle cx="408" cy="263" r="17" fill="#2D2D2D"/>
+  <circle cx="306" cy="257" r="6" fill="white" fill-opacity="0.72"/>
+  <circle cx="402" cy="257" r="6" fill="white" fill-opacity="0.72"/>
+  <rect x="286" y="316" width="148" height="16" rx="8" fill="#C9842E"/>
+  <path d="M306 336C334.203 358.046 385.797 358.046 414 336" stroke="#A46224" stroke-width="10" stroke-linecap="round"/>
+  <rect x="174" y="418" width="372" height="234" rx="42" fill="#25303D"/>
+  <rect x="174" y="418" width="372" height="54" rx="24" fill="#EAEFF5" fill-opacity="0.92"/>
+  <path d="M290 418H430L460 652H260L290 418Z" fill="#202A35"/>
+  <rect x="314" y="464" width="92" height="148" rx="22" fill="#F4F7FB"/>
+  <circle cx="360" cy="506" r="26" fill="#2E3947"/>
+  <path d="M220 418L156 487" stroke="#F7D35E" stroke-width="44" stroke-linecap="round"/>
+  <path d="M500 418L564 487" stroke="#F7D35E" stroke-width="44" stroke-linecap="round"/>
+  <path d="M310 544L360 582L410 544" stroke="#C4CEDB" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="bg" x1="88" y1="40" x2="638" y2="668" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFC8B4"/>
+      <stop offset="0.56" stop-color="#FFB28D"/>
+      <stop offset="1" stop-color="#FFDCD1"/>
+    </linearGradient>
+  </defs>
+</svg>

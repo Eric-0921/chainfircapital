@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cobo 案例页 02 | Chainfir Capital</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Noto+Sans+SC:wght@400;500;700;800&display=swap");
+
+    :root {
+      --ink: #2f3137;
+      --muted: #7a7d85;
+      --brand: #2447f0;
+      --brand-dark: #1836c9;
+      --accent: #d7d0c0;
+      --line: #e4e5ea;
+      --shadow: 0 20px 60px rgba(27, 31, 52, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(36, 71, 240, 0.08), transparent 28%),
+        linear-gradient(180deg, #f5f5f7 0%, #ececf0 100%);
+      color: var(--ink);
+      font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+
+    .page-shell {
+      padding: 28px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .case-sheet {
+      width: min(1600px, calc(100vw - 56px));
+      min-height: 900px;
+      background: linear-gradient(180deg, #ffffff 0%, #fdfdfd 100%);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(36, 71, 240, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .case-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 4%, rgba(36, 71, 240, 0.14), transparent 18%),
+        radial-gradient(circle at 88% 12%, rgba(36, 71, 240, 0.06), transparent 20%);
+      pointer-events: none;
+    }
+
+    .sheet-inner {
+      position: relative;
+      padding: 40px 40px 0;
+    }
+
+    .sheet-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 72px;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: var(--brand);
+    }
+
+    .title-block p {
+      margin: 8px 0 0;
+      font-size: 26px;
+      font-weight: 700;
+      color: #272727;
+    }
+
+    .client-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.86);
+      box-shadow: 0 10px 24px rgba(18,26,52,0.1);
+      min-width: 190px;
+    }
+
+    .chip-mark {
+      width: 54px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand), #345cff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18);
+    }
+
+    .client-chip img {
+      height: 18px;
+      width: auto;
+      display: block;
+    }
+
+    .client-chip strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .client-chip span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.72fr 0.88fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .talent-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .talent-card, .overview-card {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(251,251,252,0.98));
+    }
+
+    .talent-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 714px;
+    }
+
+    .talent-hero {
+      position: relative;
+      height: 252px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 18px;
+    }
+
+    .talent-card.christina .talent-hero {
+      background: linear-gradient(135deg, #c8d5ff 0%, #b2bcfa 52%, #dee2ff 100%);
+    }
+
+    .talent-card.federico .talent-hero {
+      background: linear-gradient(135deg, #ffc4a6 0%, #ffaf85 48%, #ffd0c1 100%);
+    }
+
+    .talent-hero img {
+      position: absolute;
+      right: 16px;
+      bottom: 0;
+      height: 100%;
+      width: auto;
+      object-fit: cover;
+    }
+
+    .avatar-frame {
+      position: absolute;
+      inset: 16px 18px auto auto;
+      width: 130px;
+      height: 130px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.28);
+      backdrop-filter: blur(2px);
+    }
+
+    .talent-name {
+      position: relative;
+      z-index: 1;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      color: #ffffff;
+      text-shadow: 0 5px 14px rgba(0,0,0,0.12);
+    }
+
+    .talent-body {
+      padding: 10px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .info-strip {
+      padding: 7px 12px;
+      border-radius: 7px;
+      background: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      min-height: 38px;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .info-strip span:first-child { color: #6e6657; }
+
+    .info-strip strong {
+      text-align: right;
+      color: var(--brand);
+      font-size: 12px;
+      line-height: 1.15;
+      max-width: 48%;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+      min-height: 56px;
+    }
+
+    .logo-row img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: grid;
+      gap: 7px;
+    }
+
+    .location-row {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+
+    .pin {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 45% 40%, var(--brand) 0 24%, transparent 25%), rgba(36,71,240,0.12);
+      border: 1px solid rgba(36,71,240,0.18);
+    }
+
+    .overview-card {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 714px;
+    }
+
+    .overview-hero {
+      border-radius: 18px;
+      background: linear-gradient(135deg, #2646ed 0%, #213bd7 65%, #1a30b7 100%);
+      border: 1px solid rgba(24,43,162,0.2);
+      padding: 22px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 116px;
+      margin-bottom: 16px;
+    }
+
+    .overview-hero img {
+      max-width: 76%;
+      height: auto;
+      display: block;
+    }
+
+    .overview-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .overview-copy p, .overview-copy ul {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.58;
+    }
+
+    .overview-copy ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .section-head {
+      display: block;
+      font-size: 18px;
+      color: #26282d;
+      margin: 4px 0 0;
+      font-weight: 800;
+    }
+
+    .footer-band {
+      margin-top: 18px;
+      height: 42px;
+      background: linear-gradient(90deg, var(--brand-dark), #2d4df0 55%, var(--brand-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .footer-band::before, .footer-band::after {
+      content: "";
+      display: block;
+      width: 30%;
+      max-width: 430px;
+      height: 2px;
+      background: rgba(255,255,255,0.76);
+    }
+
+    .brand-caption { font-size: 16px; }
+
+    @media (max-width: 1220px) {
+      .content-grid { grid-template-columns: 1fr; }
+      .overview-card, .talent-card { min-height: unset; }
+    }
+
+    @media (max-width: 920px) {
+      .page-shell { padding: 14px; }
+      .case-sheet { width: calc(100vw - 28px); }
+      .sheet-inner { padding: 24px 18px 0; }
+      .sheet-top { flex-direction: column; align-items: flex-start; }
+      .title-block h1 { font-size: 52px; }
+      .title-block p { font-size: 22px; }
+      .talent-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="case-sheet">
+      <div class="sheet-inner">
+        <div class="sheet-top">
+          <div class="title-block">
+            <h1>Talents Pool</h1>
+            <p>Cobo</p>
+          </div>
+          <div class="client-chip">
+            <div class="chip-mark">
+              <img src="../素材/cobo-logo.svg" alt="Cobo logo">
+            </div>
+            <div>
+              <strong>Cobo</strong>
+              <span>客户公司概览</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="content-grid">
+          <div class="talent-grid">
+            <article class="talent-card christina">
+              <div class="talent-hero">
+                <div class="avatar-frame"></div>
+                <div class="talent-name">C.S.</div>
+                <img src="./assets/avatars/christina-lego.svg" alt="Christina Sidfeldt Welin 乐高头像">
+              </div>
+              <div class="talent-body">
+                <div class="info-strip">
+                  <span>监管合规与金融犯罪框架顾问</span>
+                  <strong>牌照申请 / AML / VASP / FinTech</strong>
+                </div>
+                <div class="info-strip">
+                  <span>FT Board Director Programme</span>
+                  <strong>常驻香港的合规转型负责人</strong>
+                </div>
+                <div class="logo-row" aria-label="Christina 相关经历 logo">
+                  <img src="./assets/profiles/christina/image2.jpeg" alt="Standard Chartered">
+                  <img src="./assets/profiles/christina/image1.jpeg" alt="Nordea Asset Management">
+                  <img src="./assets/profiles/christina/image3.jpeg" alt="FT">
+                  <img src="./assets/profiles/christina/image4.jpeg" alt="Christie's Education">
+                </div>
+                <div class="section-title">核心经历</div>
+                <ul class="bullet-list">
+                  <li>拥有 20 年以上金融服务、金融科技与数字资产行业经验，长期聚焦监管环境梳理、牌照落地与金融犯罪防控体系建设。</li>
+                  <li>作为 Konvertible 创始人兼顾问，为数字资产与支付类初创公司提供合规架构设计、战略风险管理及预持牌阶段高管支持。</li>
+                  <li>曾在 TigerWit 担任香港合规及 MLRO 负责人，协调 SFC Type 1 与 MSO 相关牌照和香港本地监管要求落地。</li>
+                  <li>具备覆盖亚洲、英国、欧盟、阿联酋及美洲的跨境监管项目经验，能在业务起步阶段快速补齐治理与合规能力。</li>
+                </ul>
+                <div class="location-row">
+                  <span class="pin"></span>
+                  <span>中国香港</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="talent-card federico">
+              <div class="talent-hero">
+                <div class="avatar-frame"></div>
+                <div class="talent-name">F.F.</div>
+                <img src="./assets/avatars/federico-lego.svg" alt="Federico Fabiano 乐高头像">
+              </div>
+              <div class="talent-body">
+                <div class="info-strip">
+                  <span>法务 / 合规负责人 / MLRO</span>
+                  <strong>虚拟资产法务与合规高管</strong>
+                </div>
+                <div class="info-strip">
+                  <span>NUS 国际商法硕士背景</span>
+                  <strong>三地执业资格的虚拟资产法务高管</strong>
+                </div>
+                <div class="logo-row" aria-label="Federico 相关经历 logo">
+                  <img src="./assets/profiles/federico/image3.jpeg" alt="Hex Trust">
+                  <img src="./assets/profiles/federico/image10.jpeg" alt="Bouygues Construction">
+                  <img src="./assets/profiles/federico/image11.jpeg" alt="Generali">
+                  <img src="./assets/profiles/federico/image12.jpeg" alt="Watson Farley & Williams">
+                </div>
+                <div class="section-title">核心经历</div>
+                <ul class="bullet-list">
+                  <li>拥有 15 年以上法律与合规经验，覆盖虚拟资产、数字支付、区块链、融资交易及跨境监管事务。</li>
+                  <li>现任 Hex Trust 法务与合规负责人，同时承担香港 MLRO 及集团合规管理职责，覆盖香港、新加坡、阿联酋等多地实体。</li>
+                  <li>熟悉托管、借贷、质押、场外交易、结构化产品及全球多地虚拟资产业务牌照申请与持续合规要求。</li>
+                  <li>具备香港、英格兰及威尔士、意大利三地法律资格，兼有交易型律师背景与企业内法务高管视角。</li>
+                </ul>
+                <div class="location-row">
+                  <span class="pin"></span>
+                  <span>中国香港</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <aside class="overview-card">
+            <div class="overview-hero">
+              <img src="../素材/cobo-logo.svg" alt="Cobo">
+            </div>
+            <div class="overview-copy">
+              <div class="info-strip">
+                <span>客户概览</span>
+                <strong>Cobo</strong>
+              </div>
+              <p>Cobo 是面向机构客户的数字资产托管与钱包基础设施服务商，依托 MPC 安全架构，为交易所、基金、代币化平台及链上资金管理团队提供底层能力支持。</p>
+
+              <div class="info-strip">
+                <span>搜索方向</span>
+                <strong>监管合规与法务治理高管</strong>
+              </div>
+              <ul>
+                <li>Cobo 需要既能应对多司法辖区监管要求、又能在业务扩张阶段搭建完整治理体系的高级管理人才。</li>
+                <li>本轮更强调面向机构业务、牌照协同、合规运营与跨境法务结构设计的复合型背景，而非单一职能专家。</li>
+              </ul>
+
+              <div class="info-strip">
+                <span>匹配人才</span>
+                <strong>顾问型合规 + 交易型法务</strong>
+              </div>
+              <ul>
+                <li>Christina 适合前置型监管合规建设场景，能够在预持牌或新市场进入阶段快速搭起制度、流程与监管沟通框架。</li>
+                <li>Federico 更适合承接成熟机构业务中的法务、合规与公司治理整合，尤其适配托管、虚拟资产交易及跨境实体管理需求。</li>
+              </ul>
+
+              <strong class="section-head">匹配逻辑</strong>
+              <p>这组候选人组合更偏向 Cobo 的“机构级合规运营模型”：一位强化牌照、AML 与跨境监管落地，另一位强化法律结构、集团合规与业务扩张中的制度整合能力。</p>
+            </div>
+          </aside>
+        </section>
+      </div>
+
+      <div class="footer-band">
+        <span class="brand-caption">Chainfir Capital</span>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
